@@ -1,19 +1,33 @@
-#include <stdio.h>;
+#include <stdio.h>
 
-int remove_espacos_extra(char* str);
+void remove_espacos(char* str) {
+  int i = 0, j = 0;
+  int dentro = 0;
 
-int remove_espacos_extra(char* str) {
-    if (str == NULL) return 0;  // Verificação básica para string nula
-    
-    int i = 0, j = 0;  // Índices para leitura (i) e escrita (j)
-    
-    // Aqui começa o loop para percorrer a string
-    while (str[i] != '\0') {
-        // Lógica para copiar apenas caracteres válidos e espaços únicos
-        // ...
+  while (str[i] != '\0') {
+    if (str[i] != ' ') {  // se não é espaço, copia
+      str[j] = str[i];
+      j++;
+      // ... e não está mais "dentro"
+      dentro = 0;
+    } else if (!dentro) {
+      // se for o primeiro espaço, armazena ele em j
+      // e indica que está "dentro"
+      str[j] = ' ';
+      j++;
+      dentro = 1;
     }
-    
-    // Finalizar a string
-    str[j] = '\0';
-    return 0;  // Ou retorne algo se necessário
+    // Sempre avança o i
+    // (j só avança quando "entrar" ou quando estiver "fora")
+    i++;
+  }
+  str[j] = '\0';
+}
+
+int main() {
+  char str[] = "  Olha quantos   espaços tem  aqui  ";
+  printf("Original: [%s]\n", str);
+  remove_espacos(str);
+  printf("Modified: [%s]\n", str);
+  return 0;
 }
