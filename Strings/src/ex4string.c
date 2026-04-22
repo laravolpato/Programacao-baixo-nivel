@@ -1,3 +1,6 @@
+//Crie uma função remove_espacos_extra que recebe uma string e remove TODOS os espaços extras, 
+//mantendo apenas um espaço entre palavras. A função deve alterar diretamente a string.
+
 #include <stdio.h>
 
 void remove_espacos(char* str) {

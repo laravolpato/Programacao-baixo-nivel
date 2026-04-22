@@ -1,3 +1,10 @@
+//A função minha_strstr tenta localizar a primeira ocorrência de uma substring dentro de outra string, 
+//retornando o ponteiro para essa posição. Caso não encontrar, retorna NULL:
+//char* minha_strstr(char* string, char* substring)
+//Implemente a função de duas formas:
+//a. Acessando as posições através da posição nas strings (índice)
+//b. Acessando as posições utilizando apenas ponteiros
+
 #include <stdio.h>
 #include <string.h>
 

@@ -1,3 +1,8 @@
+//Implemente a função minha_strcat, que replica o funcionamento da função strcat 
+//(concatena a segunda string no final da primeira). Tente resolver usando APENAS ponteiros.
+
+char *my_strcat(char *destino, const char *origem);
+
 #include <stdio.h>
 
 char* minha_strcat(char* s1, char* s2);
